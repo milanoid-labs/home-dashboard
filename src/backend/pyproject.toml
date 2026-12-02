@@ -1,6 +1,6 @@
 [project]
 name = "home-dashboard-backend"
-version = "0.4.24"
+version = "0.4.25"
 description = "Backend API for controlling my Eaton xComfort smart home controller"
 readme = "README.md"
 authors = [
