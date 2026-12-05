@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.26](https://github.com/milanoid-labs/home-dashboard/compare/backend-v0.4.25...backend-v0.4.26) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/astral-sh/uv docker tag to v0.13.13 ([#96](https://github.com/milanoid-labs/home-dashboard/issues/96)) ([7f33408](https://github.com/milanoid-labs/home-dashboard/commit/7f334089661ce831ed6edb6f0c48f02f0abb7821))
+
 ## [0.4.25](https://github.com/milanoid-labs/home-dashboard/compare/backend-v0.4.24...backend-v0.4.25) (2026-12-02)
 
 
