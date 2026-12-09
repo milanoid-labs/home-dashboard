@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.27](https://github.com/milanoid-labs/home-dashboard/compare/backend-v0.4.26...backend-v0.4.27) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update python:3.14-alpine docker digest to 612257d ([#98](https://github.com/milanoid-labs/home-dashboard/issues/98)) ([aa96b85](https://github.com/milanoid-labs/home-dashboard/commit/aa96b85091089c3065355f037307d4c27d0c0af3))
+
 ## [0.4.26](https://github.com/milanoid-labs/home-dashboard/compare/backend-v0.4.25...backend-v0.4.26) (2026-12-05)
 
 
