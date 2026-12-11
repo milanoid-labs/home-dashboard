@@ -52,6 +52,7 @@ jobs:
 
       # Must succeed: an image that isn't tracked in DependencyTrack is not pushed.
       - name: SBOM to DependencyTrack
+        id: sbom
         uses: milanoid-labs/actions/dependencytrack-sbom@ACTION_SHA # v1
         with:
           target: local/backend:ci
@@ -73,6 +74,14 @@ jobs:
           tags: |
             ${{ env.REGISTRY }}/${{ env.BACKEND_IMAGE_NAME }}:${{ steps.tag.outputs.TAG }}
             ${{ env.REGISTRY }}/${{ env.BACKEND_IMAGE_NAME }}:latest
+
+      # Only now that the image is pushed: make it the latest version in DT.
+      - name: Promote in DependencyTrack
+        uses: milanoid-labs/actions/dependencytrack-promote@ACTION_SHA # v1
+        with:
+          project-uuid: ${{ steps.sbom.outputs.project-uuid }}
+          api-key: ${{ secrets.DEPENDENCYTRACK_API_KEY }}
+
     outputs:
       tag: ${{ steps.tag.outputs.TAG }}
       app: backend
@@ -119,6 +128,7 @@ jobs:
 
       # Must succeed: an image that isn't tracked in DependencyTrack is not pushed.
       - name: SBOM to DependencyTrack
+        id: sbom
         uses: milanoid-labs/actions/dependencytrack-sbom@ACTION_SHA # v1
         with:
           target: local/frontend:ci
@@ -140,6 +150,14 @@ jobs:
           tags: |
             ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME }}:${{ steps.tag.outputs.TAG }}
             ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME }}:latest
+
+      # Only now that the image is pushed: make it the latest version in DT.
+      - name: Promote in DependencyTrack
+        uses: milanoid-labs/actions/dependencytrack-promote@ACTION_SHA # v1
+        with:
+          project-uuid: ${{ steps.sbom.outputs.project-uuid }}
+          api-key: ${{ secrets.DEPENDENCYTRACK_API_KEY }}
+
     outputs:
       tag: ${{ steps.tag.outputs.TAG }}
       app: frontend
