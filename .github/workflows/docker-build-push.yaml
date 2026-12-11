@@ -33,17 +33,43 @@ jobs:
 
       - name: Extract tag name
         id: tag
-        run: echo "TAG=${{ github.ref_name }}" >> $GITHUB_OUTPUT
+        run: |
+          echo "TAG=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          echo "TAG_VERSION=${GITHUB_REF_NAME#*-v}" >> "$GITHUB_OUTPUT"
 
-      - name: Build and push Backend Docker image
+      # Build into the local daemon first: the SBOM goes to DependencyTrack before anything
+      # is pushed.
+      - name: Build Backend Docker image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: ./src/backend
           file: ./src/backend/Dockerfile.secured
-          push: true
           secrets: |
             nexus_username=${{ secrets.NEXUS_USERNAME }}
             nexus_password=${{ secrets.NEXUS_PASSWORD }}
+          load: true
+          tags: local/backend:ci
+
+      # Must succeed: an image that isn't tracked in DependencyTrack is not pushed.
+      - name: SBOM to DependencyTrack
+        uses: milanoid-labs/actions/dependencytrack-sbom@ACTION_SHA # v1
+        with:
+          target: local/backend:ci
+          project-name: home-dashboard-api
+          project-version: ${{ steps.tag.outputs.TAG_VERSION }}
+          parent-name: home-dashboard
+          api-key: ${{ secrets.DEPENDENCYTRACK_API_KEY }}
+
+      # Same inputs as the build above, so every layer comes from the builder cache.
+      - name: Push Backend Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ./src/backend
+          file: ./src/backend/Dockerfile.secured
+          secrets: |
+            nexus_username=${{ secrets.NEXUS_USERNAME }}
+            nexus_password=${{ secrets.NEXUS_PASSWORD }}
+          push: true
           tags: |
             ${{ env.REGISTRY }}/${{ env.BACKEND_IMAGE_NAME }}:${{ steps.tag.outputs.TAG }}
             ${{ env.REGISTRY }}/${{ env.BACKEND_IMAGE_NAME }}:latest
@@ -74,17 +100,43 @@ jobs:
 
       - name: Extract tag name
         id: tag
-        run: echo "TAG=${{ github.ref_name }}" >> $GITHUB_OUTPUT
+        run: |
+          echo "TAG=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          echo "TAG_VERSION=${GITHUB_REF_NAME#*-v}" >> "$GITHUB_OUTPUT"
 
-      - name: Build and push Frontend Docker image
+      # Build into the local daemon first: the SBOM goes to DependencyTrack before anything
+      # is pushed.
+      - name: Build Frontend Docker image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: ./src/frontend
           file: ./src/frontend/Dockerfile.secured
-          push: true
           secrets: |
             nexus_username=${{ secrets.NEXUS_USERNAME }}
             nexus_password=${{ secrets.NEXUS_PASSWORD }}
+          load: true
+          tags: local/frontend:ci
+
+      # Must succeed: an image that isn't tracked in DependencyTrack is not pushed.
+      - name: SBOM to DependencyTrack
+        uses: milanoid-labs/actions/dependencytrack-sbom@ACTION_SHA # v1
+        with:
+          target: local/frontend:ci
+          project-name: home-dashboard-web
+          project-version: ${{ steps.tag.outputs.TAG_VERSION }}
+          parent-name: home-dashboard
+          api-key: ${{ secrets.DEPENDENCYTRACK_API_KEY }}
+
+      # Same inputs as the build above, so every layer comes from the builder cache.
+      - name: Push Frontend Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ./src/frontend
+          file: ./src/frontend/Dockerfile.secured
+          secrets: |
+            nexus_username=${{ secrets.NEXUS_USERNAME }}
+            nexus_password=${{ secrets.NEXUS_PASSWORD }}
+          push: true
           tags: |
             ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME }}:${{ steps.tag.outputs.TAG }}
             ${{ env.REGISTRY }}/${{ env.FRONTEND_IMAGE_NAME }}:latest
