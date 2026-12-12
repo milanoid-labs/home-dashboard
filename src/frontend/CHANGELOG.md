@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.33](https://github.com/milanoid-labs/home-dashboard/compare/frontend-v0.2.32...frontend-v0.2.33) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update python:3.14-alpine docker digest to fc403c2 ([#106](https://github.com/milanoid-labs/home-dashboard/issues/106)) ([ec56d65](https://github.com/milanoid-labs/home-dashboard/commit/ec56d65ceff12fa9221d3f77f0a43137d83ab6d7))
+
 ## [0.2.32](https://github.com/milanoid-labs/home-dashboard/compare/frontend-v0.2.31...frontend-v0.2.32) (2026-12-11)
 
 
