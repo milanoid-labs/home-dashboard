@@ -28,8 +28,11 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 FROM python:3.14-alpine@sha256:fc403c2c50f4565c87acd31ec1c134cd3bbd7819a35f3018307515d7ed1f6c86
 
-# Create a non-root user and group with specific IDs
-RUN addgroup -S -g 1000 app && adduser -S -u 1000 -G app app
+# Create a non-root user and group with specific IDs. Drop the base image's pip: the app
+# runs from /app/.venv and never uses it, and pip vendors its own (outdated) setuptools
+# and certifi, which DependencyTrack reports as findings of the image.
+RUN addgroup -S -g 1000 app && adduser -S -u 1000 -G app app \
+    && python -m pip uninstall -y --root-user-action=ignore pip
 
 # Copy the environment, but not the source code
 COPY --from=builder --chown=app:app /app/.venv /app/.venv
