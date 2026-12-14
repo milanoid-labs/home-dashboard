@@ -5,6 +5,16 @@
   ],
   pinDigests: true,
   semanticCommitType: 'fix',
+  // Refresh uv.lock weekly: transitive packages (certifi, anyio, urllib3, ...) have no
+  // version range of their own in pyproject.toml, so without this they only moved when a
+  // direct dependency did, and security fixes for them never arrived. Any time on Monday:
+  // the default (before 4am) never matches the daily 06:00 UTC Renovate run.
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: [
+      '* * * * 1',
+    ],
+  },
   packageRules: [
     {
       // config:best-practices pulls in :semanticPrefixFixDepsChoreOthers, whose
@@ -29,6 +39,14 @@
         'milanoid-labs/actions',
       ],
       pinDigests: false,
+    },
+    {
+      // Lock file maintenance would be chore(deps) (from :semanticPrefixFixDepsChoreOthers):
+      // release-please only releases a component, and so builds a new image, for fix/feat.
+      matchUpdateTypes: [
+        'lockFileMaintenance',
+      ],
+      semanticCommitType: 'fix',
     },
   ],
 }
