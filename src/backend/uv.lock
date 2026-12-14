@@ -300,7 +300,7 @@ wheels = [
 
 [[package]]
 name = "home-dashboard-backend"
-version = "0.4.31"
+version = "0.4.32"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
