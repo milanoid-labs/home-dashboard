@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.31](https://github.com/milanoid-labs/home-dashboard/compare/backend-v0.4.30...backend-v0.4.31) (2026-12-14)
+
+
+### Bug Fixes
+
+* drop the unused system pip from runtime images; refresh uv.lock weekly ([#111](https://github.com/milanoid-labs/home-dashboard/issues/111)) ([f9530f0](https://github.com/milanoid-labs/home-dashboard/commit/f9530f0916f63e0ea70b459f85013f7d01441431))
+
 ## [0.4.30](https://github.com/milanoid-labs/home-dashboard/compare/backend-v0.4.29...backend-v0.4.30) (2026-12-13)
 
 
