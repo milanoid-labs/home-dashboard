@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.40](https://github.com/milanoid-labs/home-dashboard/compare/frontend-v0.2.39...frontend-v0.2.40) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/astral-sh/uv docker tag to v0.14.0 ([#125](https://github.com/milanoid-labs/home-dashboard/issues/125)) ([b616da8](https://github.com/milanoid-labs/home-dashboard/commit/b616da82d917cbcb31bdf2ad25993c051f7c512a))
+
 ## [0.2.39](https://github.com/milanoid-labs/home-dashboard/compare/frontend-v0.2.38...frontend-v0.2.39) (2026-12-17)
 
 
