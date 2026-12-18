@@ -1,6 +1,6 @@
 [project]
 name = "home-dashboard-frontend"
-version = "0.2.40"
+version = "0.2.41"
 description = "Mobile-friendly dashboard frontend for my Eaton xComfort smart home controller"
 readme = "README.md"
 authors = [
