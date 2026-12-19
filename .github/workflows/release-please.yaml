@@ -5,19 +5,12 @@ on:
     branches:
       - main
 
-permissions:
-  contents: write
-  pull-requests: write
+# The reusable workflow authenticates with the PAT below; GITHUB_TOKEN needs nothing.
+permissions: {}
 
 jobs:
   release-please:
-    runs-on: homelab-runners
-    steps:
-      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
-        id: release
-        with:
-          # Will not trigger other workflows when using GITHUB_TOKEN
-          # token: ${{ secrets.GITHUB_TOKEN }}
-          token: "${{ secrets.HOME_DASHBOARD }}"
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
+    uses: milanoid-labs/actions/.github/workflows/release-please.yaml@v1
+    secrets:
+      # A PAT, so that the release tags trigger the image build (GITHUB_TOKEN's would not).
+      ACTIONS_RELEASE: ${{ secrets.HOME_DASHBOARD }}
