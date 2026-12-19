@@ -5,12 +5,14 @@ on:
     branches:
       - main
 
-# The reusable workflow authenticates with the PAT below; GITHUB_TOKEN needs nothing.
+# The action authenticates with the PAT below; GITHUB_TOKEN needs nothing.
 permissions: {}
 
 jobs:
   release-please:
-    uses: milanoid-labs/actions/.github/workflows/release-please.yaml@v1
-    secrets:
-      # A PAT, so that the release tags trigger the image build (GITHUB_TOKEN's would not).
-      ACTIONS_RELEASE: ${{ secrets.HOME_DASHBOARD }}
+    runs-on: homelab-runners
+    steps:
+      - uses: milanoid-labs/actions/release-please@v1
+        with:
+          # A PAT, so that the release tags trigger the image build (GITHUB_TOKEN's would not).
+          token: ${{ secrets.HOME_DASHBOARD }}
