@@ -12,7 +12,7 @@ jobs:
   release-please:
     runs-on: homelab-runners
     steps:
-      - uses: milanoid-labs/actions/release-please@release-please-v1
+      - uses: milanoid-labs/actions/release-please-shared@release-please-shared-v1
         with:
           # A PAT, so that the release tags trigger the image build (GITHUB_TOKEN's would not).
           token: ${{ secrets.HOME_DASHBOARD }}
