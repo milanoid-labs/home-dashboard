@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.43](https://github.com/milanoid-labs/home-dashboard/compare/frontend-v0.2.42...frontend-v0.2.43) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#133](https://github.com/milanoid-labs/home-dashboard/issues/133)) ([e22400d](https://github.com/milanoid-labs/home-dashboard/commit/e22400d8d0b53f9d5e7d72261e1bbbfc6672dcf1))
+
 ## [0.2.42](https://github.com/milanoid-labs/home-dashboard/compare/frontend-v0.2.41...frontend-v0.2.42) (2026-12-19)
 
 
