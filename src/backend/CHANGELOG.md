@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.39](https://github.com/milanoid-labs/home-dashboard/compare/backend-v0.4.38...backend-v0.4.39) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#135](https://github.com/milanoid-labs/home-dashboard/issues/135)) ([daf9d4a](https://github.com/milanoid-labs/home-dashboard/commit/daf9d4a205f38fbdc496fde8c524a85cfe753443))
+
 ## [0.4.38](https://github.com/milanoid-labs/home-dashboard/compare/backend-v0.4.37...backend-v0.4.38) (2026-12-21)
 
 
